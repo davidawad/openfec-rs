@@ -1,0 +1,19 @@
+use openfec::Client;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let client = Client::new(key(openfec::API_KEY_ENV)?)?;
+    let zip_aggregates = client.schedule_a_by_zip("00000", 2024)?;
+    let state_aggregates = client.schedule_a_by_state("XX", 2024)?;
+    println!(
+        "ZIP candidate contributions: {} dollars across {} committees; state: {} dollars",
+        zip_aggregates.total,
+        zip_aggregates.committees.len(),
+        state_aggregates.total
+    );
+    Ok(())
+}
+
+/// `name` from the environment.
+fn key(name: &str) -> Result<String, String> {
+    std::env::var(name).map_err(|why| format!("{name}: {why}"))
+}

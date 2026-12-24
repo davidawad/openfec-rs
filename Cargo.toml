@@ -1,0 +1,32 @@
+[package]
+name = "openfec"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "Total US campaign contributions by ZIP code or state, split by party, from the Federal Election Commission in Rust."
+readme = "README.md"
+repository = "https://github.com/davidawad/openfec-rs"
+categories = ["api-bindings"]
+publish = false
+
+[dependencies]
+rand = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "warn"
+panic = "deny"
+dbg_macro = "warn"
+todo = "warn"
+redundant_clone = "warn"
+module_name_repetitions = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
